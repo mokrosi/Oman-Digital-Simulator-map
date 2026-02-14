@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Oman Digital Simulator - Lite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Cairo font for clearer Arabic/English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Dim background when panel is open -->
+    <div id="overlay" class="overlay" onclick="closePanel()"></div>
+
+    <!-- Top branding bar -->
+    <div class="top-bar">
+        <div class="brand-container">
+            <div class="brand-icon">📍</div>
+            <div class="brand-text">
+                <div class="brand-title">محاكاة التحول الرقمي في عُمان</div>
+                <div class="brand-subtitle">Oman Digital Simulator · Smart Cities & Initiatives</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oman highlights slider (Economy · Business · Digital Transformation) -->
+    <section id="omSlider" class="om-slider" role="region" aria-label="Oman highlights slideshow">
+        <div class="om-slider-track" aria-live="polite"></div>
+        <div class="om-slider-caption sr-only" id="omSliderCaption"></div>
+        <div class="om-slider-controls">
+            <button class="om-prev" aria-label="Previous slide">‹</button>
+            <button class="om-next" aria-label="Next slide">›</button>
+        </div>
+        <div class="om-slider-dots" role="tablist" aria-label="Slide navigation"></div>
+    </section>
+
+    <div id="map"></div>
+
+    <div id="infoPanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="locationTitle" tabindex="-1" aria-hidden="true">
+        <div class="panel-header">
+            <h2 id="locationTitle">اختر موقعاً على خريطة عُمان</h2>
+            <button class="close-btn" onclick="closePanel()">✕</button>
+        </div>
+        <div class="panel-content">
+
+            <div class="image-container">
+                <img id="locationImage" class="location-image" src="" alt="">
+                <div class="image-overlay"></div>
+            </div>
+
+            <div class="content-section">
+                <span id="locationSubtitle" class="subtitle-badge"></span>
+
+                <p id="locationDescription" class="description-ar"></p>
+                <p id="locationDescriptionEn" class="description-en"></p>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-icon">📊</div>
+                        <h3 id="stat1"></h3>
+                        <span>المشاريع الرقمية</span>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">⚙️</div>
+                        <h3 id="stat2"></h3>
+                        <span>مستوى التحول الرقمي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        <div class="footer-line">
+            <span class="footer-icon"></span>
+            <span>Done by Mohammed Al Kharusi</span>
+        </div>
+        <div class="footer-line">
+            <span class="footer-icon"></span>
+            <span>Information System Group</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
